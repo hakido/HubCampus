@@ -1,0 +1,47 @@
+// src/components/ui/DateInput.jsx
+import React from "react";
+import theme from "../../theme/theme";
+
+export default function DateInput({
+  label,
+  value,
+  onChange,
+  error,
+  ...props
+}) {
+  return (
+    <div className="w-full mb-4">
+      {label && (
+        <label
+          className="block mb-1"
+          style={{ color: theme.colors.textSecondary }}
+        >
+          {label}
+        </label>
+      )}
+
+      <input
+        type="date"
+        value={value}
+        onChange={onChange}
+        className="w-full rounded-md transition-all"
+        style={{
+          background: theme.colors.inputBg,
+          border: `1px solid ${error ? theme.colors.danger : theme.colors.border}`,
+          padding: "10px 12px",
+          color: theme.colors.textPrimary,
+          fontFamily: theme.fonts.base,
+        }}
+        onFocus={(e) => (e.target.style.boxShadow = theme.shadows.inputFocus)}
+        onBlur={(e) => (e.target.style.boxShadow = "none")}
+        {...props}
+      />
+
+      {error && (
+        <p className="mt-1 text-sm" style={{ color: theme.colors.danger }}>
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

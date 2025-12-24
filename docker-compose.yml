@@ -1,0 +1,37 @@
+services:
+  hubcampus-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hubcampus-backend
+    env_file:
+      - ./.env
+    expose:
+      - "8003"
+    restart: unless-stopped
+    networks:
+      - hubcampus-net
+
+  hubcampus-nginx:
+    image: nginx:alpine
+    container_name: hubcampus-nginx
+    depends_on:
+      - hubcampus-backend
+
+    ports:
+      - "8080:80"      # HTTP (different port to avoid conflict)
+      - "8443:443"     # HTTPS (different port to avoid conflict)
+
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:Z
+      - ./frontend/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:Z
+      - /etc/ssl/hubcampus/fullchain.pem:/etc/ssl/certs/fullchain.pem:ro
+      - /etc/ssl/hubcampus/privkey.pem:/etc/ssl/certs/privkey.pem:ro
+
+    restart: unless-stopped
+    networks:
+      - hubcampus-net
+
+networks:
+  hubcampus-net:
+    driver: bridge

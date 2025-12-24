@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------------------------------------
+   🌌 Clean Premium Background (No Aurora / No Jaundice)
+-------------------------------------------------------------- */
+html,
+body,
+#root {
+  background: linear-gradient(
+    180deg,
+    #08121f 0%,
+    #0b1c30 40%,
+    #0d2745 100%
+  );
+  background-attachment: fixed;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: #08121f; /* fallback */
+  color: #ffffff;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* -------------------------------------------------------------
+   ❌ Removed Aurora Glow and heavy teal glows
+-------------------------------------------------------------- */
+/* .aurora-glow { removed entirely } */
+
+/* -------------------------------------------------------------
+   🧼 Scrollbars (Minimal, Neutral)
+-------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* -------------------------------------------------------------
+   🧊 Glass Utilities (Neutral, No color tint)
+-------------------------------------------------------------- */
+@layer utilities {
+  .glass {
+    @apply bg-white/10 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-soft {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  }
+
+  .glass-hover:hover {
+    @apply bg-white/20 border-white/20;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300 ease-out 
+           hover:-translate-y-1 hover:scale-[1.02];
+  }
+
+  .smooth-scroll {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @keyframes slideLeft {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  .animate-slideLeft {
+    animation: slideLeft 0.25s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeIn {
+    animation: fadeIn 0.35s ease-out;
+  }
+}
+
+/* -------------------------------------------------------------
+   ✍️ Autofill Fix (Keeps input glass dark)
+-------------------------------------------------------------- */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: #d1e7e7 !important;
+  box-shadow: 0 0 0px 1000px rgba(15, 23, 42, 0.8) inset !important;
+  background-color: transparent !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
